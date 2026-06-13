@@ -17,6 +17,9 @@ interface CityRepository {
     /** Records [city] as a recent search. */
     suspend fun addRecentCity(city: City)
 
+    /** Clears the recent search history (favorites are unaffected). */
+    suspend fun clearRecentCities()
+
     /** Toggles favorite status for [city]. */
     suspend fun toggleFavorite(city: City)
 

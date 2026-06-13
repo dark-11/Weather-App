@@ -20,4 +20,7 @@ interface CityDao {
 
     @Upsert
     suspend fun upsert(city: CityEntity)
+
+    @Query("UPDATE cities SET lastSearchedAt = NULL")
+    suspend fun clearRecentCities()
 }

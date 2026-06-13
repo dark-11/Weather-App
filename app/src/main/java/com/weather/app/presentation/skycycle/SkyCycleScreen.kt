@@ -99,12 +99,12 @@ fun SkyCycleScreen(onNavigateBack: () -> Unit) {
                 IconButton(onClick = onNavigateBack) {
                     Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = textColor)
                 }
-                Text(
-                    text = "Day & Night Cycle",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = textColor,
-                    fontWeight = FontWeight.SemiBold
-                )
+//                Text(
+//                    text = "Day & Night Cycle",
+//                    style = MaterialTheme.typography.titleLarge,
+//                    color = textColor,
+//                    fontWeight = FontWeight.SemiBold
+//                )
             }
 
 //            Box(

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,6 +60,7 @@ fun HomeScreen(
     onNavigateToSearch: () -> Unit,
     onNavigateToDetails: () -> Unit,
     onNavigateToSkyCycle: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -84,7 +86,8 @@ fun HomeScreen(
                     onSearchClick = onNavigateToSearch,
                     onFavoriteClick = viewModel::toggleFavorite,
                     onRefreshClick = viewModel::refresh,
-                    onSkyCycleClick = onNavigateToSkyCycle
+                    onSkyCycleClick = onNavigateToSkyCycle,
+                    onSettingsClick = onNavigateToSettings
                 )
 
                 when (val state = uiState) {
@@ -108,7 +111,8 @@ private fun HomeTopBar(
     onSearchClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     onRefreshClick: () -> Unit,
-    onSkyCycleClick: () -> Unit
+    onSkyCycleClick: () -> Unit,
+    onSettingsClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -149,6 +153,9 @@ private fun HomeTopBar(
             }
             IconButton(onClick = onSkyCycleClick) {
                 Icon(Icons.Filled.Brightness4, contentDescription = "Day & night cycle", tint = LocalContentColor.current)
+            }
+            IconButton(onClick = onSettingsClick) {
+                Icon(Icons.Filled.Settings, contentDescription = "Settings", tint = LocalContentColor.current)
             }
         }
     }

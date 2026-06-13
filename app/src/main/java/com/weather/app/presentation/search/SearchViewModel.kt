@@ -3,6 +3,7 @@ package com.weather.app.presentation.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.weather.app.domain.model.City
+import com.weather.app.domain.usecase.ClearRecentCitiesUseCase
 import com.weather.app.domain.usecase.GetFavoriteCitiesUseCase
 import com.weather.app.domain.usecase.GetRecentCitiesUseCase
 import com.weather.app.domain.usecase.SearchCityUseCase
@@ -22,6 +23,7 @@ import javax.inject.Inject
 class SearchViewModel @Inject constructor(
     private val searchCityUseCase: SearchCityUseCase,
     private val toggleFavoriteCityUseCase: ToggleFavoriteCityUseCase,
+    private val clearRecentCitiesUseCase: ClearRecentCitiesUseCase,
     getRecentCitiesUseCase: GetRecentCitiesUseCase,
     getFavoriteCitiesUseCase: GetFavoriteCitiesUseCase
 ) : ViewModel() {
@@ -62,5 +64,9 @@ class SearchViewModel @Inject constructor(
 
     fun toggleFavorite(city: City) {
         viewModelScope.launch { toggleFavoriteCityUseCase(city) }
+    }
+
+    fun clearRecentCities() {
+        viewModelScope.launch { clearRecentCitiesUseCase() }
     }
 }

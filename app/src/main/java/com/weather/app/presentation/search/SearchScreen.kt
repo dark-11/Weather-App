@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -117,6 +118,7 @@ fun SearchScreen(
                         favoriteCities = favoriteCities,
                         onCitySelected = onCitySelected,
                         onToggleFavorite = searchViewModel::toggleFavorite,
+                        onClearRecent = searchViewModel::clearRecentCities,
                         isFavorite = { city -> favoriteCities.any { it.latitude == city.latitude && it.longitude == city.longitude } }
                     )
                 }
@@ -145,6 +147,7 @@ private fun BrowseLists(
     favoriteCities: List<City>,
     onCitySelected: (City) -> Unit,
     onToggleFavorite: (City) -> Unit,
+    onClearRecent: () -> Unit,
     isFavorite: (City) -> Boolean
 ) {
     LazyColumn {
@@ -155,7 +158,13 @@ private fun BrowseLists(
             }
         }
         if (recentCities.isNotEmpty()) {
-            item { SectionHeader(title = "Recent Searches", icon = Icons.Filled.History) }
+            item {
+                SectionHeader(title = "Recent Searches", icon = Icons.Filled.History) {
+                    TextButton(onClick = onClearRecent) {
+                        Text(text = "Clear", color = OnLightSurface.copy(alpha = 0.8f))
+                    }
+                }
+            }
             items(recentCities, key = { "recent_${it.latitude}_${it.longitude}" }) { city ->
                 CityRow(city = city, isFavorite = isFavorite(city), onClick = { onCitySelected(city) }, onToggleFavorite = { onToggleFavorite(city) })
             }
@@ -195,15 +204,23 @@ private fun SearchResultsList(
 }
 
 @Composable
-private fun SectionHeader(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+private fun SectionHeader(
+    title: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    trailing: @Composable () -> Unit = {}
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Icon(icon, contentDescription = null, tint = OnLightSurface.copy(alpha = 0.8f), modifier = Modifier.padding(end = 8.dp))
-        Text(text = title, style = MaterialTheme.typography.titleMedium, color = OnLightSurface)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = OnLightSurface.copy(alpha = 0.8f), modifier = Modifier.padding(end = 8.dp))
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = OnLightSurface)
+        }
+        trailing()
     }
 }
 
@@ -272,6 +289,7 @@ private fun SearchScreenPreview() {
                     favoriteCities = favoriteCities,
                     onCitySelected = {},
                     onToggleFavorite = {},
+                    onClearRecent = {},
                     isFavorite = { city -> favoriteCities.any { it.latitude == city.latitude && it.longitude == city.longitude } }
                 )
             }

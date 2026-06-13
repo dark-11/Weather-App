@@ -53,4 +53,8 @@ class CityRepositoryImpl @Inject constructor(
     override suspend fun isFavorite(latitude: Double, longitude: Double): Boolean {
         return cityDao.getCity(latitude, longitude)?.isFavorite ?: false
     }
+
+    override suspend fun clearRecentCities() {
+        cityDao.clearRecentCities()
+    }
 }

@@ -5,4 +5,5 @@ sealed class Screen(val route: String) {
     object Details : Screen("details")
     object Search : Screen("search")
     object SkyCycle : Screen("sky_cycle")
+    object Settings : Screen("settings")
 }
